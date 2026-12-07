@@ -2,6 +2,25 @@
 # Run these commands from the repository root, inside your Linux VM.
 # This file is a command reference; execute commands individually as needed.
 
+# Install kubectl (Linux AMD64)
+curl -LO https://dl.k8s.io/release/v1.30.0/bin/linux/amd64/kubectl
+sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
+kubectl version --client
+
+# Install Minikube (Linux AMD64)
+curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
+sudo install minikube-linux-amd64 /usr/local/bin/minikube
+minikube version
+
+# Start Docker if it is installed but stopped
+sudo systemctl start docker
+sudo systemctl enable docker
+
+# Start and verify cluster
+minikube start --driver=docker
+minikube status
+kubectl get nodes
+
 # Check cluster
 minikube status
 kubectl get nodes
