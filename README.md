@@ -15,7 +15,53 @@ A beginner-friendly, step-by-step Kubernetes lab. The commands below are intende
 
 > Important: Creating a YAML file does not itself create a Kubernetes resource. `kubectl apply -f <file>` reads the file and asks the Kubernetes API server to create/update that resource.
 
-## 1. Check tools inside the VM
+## 1. Install kubectl and Minikube (Ubuntu/Linux VM)
+
+Run these commands in the terminal **inside your Linux VM**, not on the host computer. These download the Linux AMD64 builds; if your VM uses ARM architecture, use the matching ARM64 downloads instead.
+
+### Install kubectl
+
+```bash
+curl -LO https://dl.k8s.io/release/v1.30.0/bin/linux/amd64/kubectl
+sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
+kubectl version --client
+```
+
+### Install Minikube
+
+```bash
+curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
+sudo install minikube-linux-amd64 /usr/local/bin/minikube
+minikube version
+```
+
+### Start the cluster with Docker
+
+The Docker driver requires Docker Engine to be installed and running inside the VM.
+
+```bash
+docker --version
+sudo systemctl status docker
+```
+
+If Docker is installed but stopped, start and enable it:
+
+```bash
+sudo systemctl start docker
+sudo systemctl enable docker
+```
+
+Start Minikube and verify the node:
+
+```bash
+minikube start --driver=docker
+minikube status
+kubectl get nodes
+```
+
+Expected result: Minikube should report its components as running, and `kubectl get nodes` should show the node in `Ready` status. The first start can take a few minutes while images are downloaded.
+
+## 2. Check tools inside the VM
 
 Open a terminal **inside the Linux VM**:
 
